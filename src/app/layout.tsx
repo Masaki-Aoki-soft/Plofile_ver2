@@ -9,25 +9,18 @@ import { SkillsProvider } from "./context/SkillsContext";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import profileData from "./data/profileData.json";
 import skillsData from "./data/skillsData.json";
+import {
+  ogImage,
+  siteDescription,
+  siteName,
+  siteUrl,
+  twitterId,
+} from "@/lib/site";
 
 // Googleフォント'Inter'を読み込み、ラテン文字のサブセットを指定
 const inter: NextFont = Inter({ subsets: ["latin"] });
 
-// サイトのURL
-// - 環境変数が未設定・空文字でも本番URLにフォールバックする（?? は空文字を拾えないので || を使う）
-// - 末尾スラッシュを除去して "https://example.com//portfolio.png" のような二重スラッシュを防ぐ
-const DEFAULT_SITE_URL = "https://masaki-aoki-profile.vercel.app";
-const siteUrl: string = (
-  process.env.NEXT_PUBLIC_APP_BASE_URL || DEFAULT_SITE_URL
-).replace(/\/+$/, "");
-
-// サイトの基本情報を設定
-const site_name: string = "青木雅季 (Masaki Aoki) | Portfolio"; // トップページのタイトル
-const site_short_name: string = "青木雅季 Portfolio"; // 下層ページのタイトル末尾・サイト名
-const site_description: string =
-  "芝浦工業大学大学院 理工学研究科 電気電子情報工学専攻の青木雅季（Masaki Aoki）のポートフォリオ。フロントエンドエンジニアとしての制作物やスキルを紹介しています。";
-const twitter_id: string = "@masaki_0218"; // TwitterのID
-const image: string = "/portfolio.png"; // OGP画像（metadataBase からの相対パス）
+// サイトのURL・基本情報は src/lib/site.ts にまとめている（sitemap.ts / robots.ts / 各ページと共通）
 const gaId = process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID!;
 
 // 構造化データ（JSON-LD）: サイト情報と人物情報
@@ -38,7 +31,8 @@ const jsonLd = {
       "@type": "WebSite",
       "@id": `${siteUrl}/#website`,
       url: siteUrl,
-      name: site_short_name,
+      name: siteName,
+      alternateName: ["青木雅季", "Masaki Aoki"], // Google検索のサイト名の候補
       inLanguage: "ja",
       author: { "@id": `${siteUrl}/#person` },
     },
@@ -61,7 +55,7 @@ const jsonLd = {
       ),
       sameAs: [
         "https://github.com/Masaki-Aoki-soft",
-        `https://x.com/${twitter_id.replace("@", "")}`,
+        `https://x.com/${twitterId.replace("@", "")}`,
       ],
     },
   ],
@@ -69,16 +63,16 @@ const jsonLd = {
 
 // Next.jsのメタデータ設定
 // ※ canonical はここに書かない（全ページに継承され、下層ページが「トップの重複」扱いになるため）
-//    各 page.tsx で alternates.canonical を個別に設定する
+//    各ページ（page.tsx またはそのディレクトリの layout.tsx）で createPageMetadata() を使って設定する
 export const metadata: Metadata = {
   // メタデータの基準となるURL（相対パスはすべてここから解決される）
   metadataBase: new URL(siteUrl),
   // デフォルトのタイトルとテンプレート
   title: {
-    default: site_name, // トップ: 青木雅季 (Masaki Aoki) | Portfolio
-    template: `%s | ${site_short_name}`, // 下層: About | 青木雅季 Portfolio
+    default: siteName, // トップ: 青木雅季（Masaki Aoki）
+    template: `%s | ${siteName}`, // 下層: About | 青木雅季（Masaki Aoki）
   },
-  description: site_description, // サイトの説明
+  description: siteDescription, // サイトの説明
   verification: {
     google: "lh7tuH0zYIUI9xM1krVk0m-OrrH0VSKp4PQClGVNGII",
   },
@@ -93,35 +87,18 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "ja_JP",
-    title: site_name,
-    description: site_description,
-    siteName: site_short_name,
-    url: "/",
-    images: [
-      {
-        url: image,
-        type: "image/png",
-        width: 1200,
-        height: 630,
-        alt: "青木雅季 Portfolio",
-      },
-    ],
+    title: siteName,
+    description: siteDescription,
+    siteName: siteName,
+    images: [ogImage],
   },
   // Twitterカードの設定
   twitter: {
     card: "summary_large_image",
-    title: site_name,
-    description: site_description,
-    images: [
-      {
-        url: image,
-        type: "image/png",
-        width: 1200,
-        height: 630,
-        alt: "青木雅季 Portfolio",
-      },
-    ],
-    creator: twitter_id,
+    title: siteName,
+    description: siteDescription,
+    images: [ogImage],
+    creator: twitterId,
   },
 };
 
