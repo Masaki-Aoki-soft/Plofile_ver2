@@ -114,7 +114,7 @@ const SkillsPage: NextPage = () => {
                     pointerEvents: areSkillsLoaded ? 'auto' : 'none', // ロード状態で操作可否を制御
                     transition: 'opacity 0.5s ease-in-out',
                 }}
-                className="relative flex flex-col items-center px-6 mt-10 h-full w-full"
+                className="relative flex flex-col items-center px-4 sm:px-6 pt-10 pb-12 h-full w-full"
             >
                 {/* 背景の葉のアニメーション */}
                 <div className="absolute top-0 left-0 w-full h-full">
@@ -128,7 +128,7 @@ const SkillsPage: NextPage = () => {
                     >
                         Skills
                     </h1>
-                    <p className="mt-2 text-lg text-amber-300/80">
+                    <p className="mt-2 text-base sm:text-lg text-amber-300/80">
                         スキル一覧（※クリックで詳細を表示）
                     </p>
                 </div>
