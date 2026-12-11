@@ -3,7 +3,7 @@
 'use client';
 
 import React, { Suspense, useRef, useEffect, useCallback, useState } from 'react';
-import { Canvas, useFrame, ThreeEvent } from '@react-three/fiber';
+import { Canvas, useFrame, useThree, ThreeEvent } from '@react-three/fiber';
 import { useGLTF, useCursor } from '@react-three/drei';
 import * as THREE from 'three';
 import { type Skill, type SkillCategory } from '@/types/types';
@@ -63,6 +63,28 @@ function Model({
     );
 }
 
+/**
+ * キャンバスの縦横比に合わせてカメラの距離を調整するコンポーネント
+ * 幅の狭い画面（縦長のキャンバス）ではモデルの並びが左右で見切れるため、
+ * 全モデルが横幅に収まる距離までカメラを引く。広い画面では baseZ（従来の距離）のまま。
+ */
+function FitCamera({ baseZ, contentWidth }: { baseZ: number; contentWidth: number }) {
+    const camera = useThree((state) => state.camera);
+    const size = useThree((state) => state.size);
+
+    useEffect(() => {
+        if (!(camera instanceof THREE.PerspectiveCamera) || size.height === 0) return;
+        const aspect = size.width / size.height;
+        const halfFov = THREE.MathUtils.degToRad(camera.fov / 2);
+        // 横幅 contentWidth を表示するのに必要な距離
+        const requiredZ = contentWidth / 2 / (Math.tan(halfFov) * aspect);
+        camera.position.z = Math.max(baseZ, requiredZ);
+        camera.updateProjectionMatrix();
+    }, [camera, size.width, size.height, baseZ, contentWidth]);
+
+    return null;
+}
+
 function CategoryCanvas({
     category,
     onModelClick,
@@ -106,6 +128,8 @@ function CategoryCanvas({
     return (
         <div className={`mx-auto ${canvasClassName} ${heightClass}`}>
             <Canvas camera={{ position: [0, 0, cameraZ], fov: 50 }}>
+                {/* モデル1個分(約2.6)の余白を含めた横幅が収まるようにカメラ距離を調整 */}
+                <FitCamera baseZ={cameraZ} contentWidth={(columns - 1) * spacingX + 2.6} />
                 <ambientLight intensity={2.5} />
                 <directionalLight position={[5, 5, 5]} intensity={4} />
                 <Suspense fallback={null}>

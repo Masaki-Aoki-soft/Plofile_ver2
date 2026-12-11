@@ -34,7 +34,10 @@ export const CustomModal: React.FC<CustomModalProps> = ({ isOpen, onClose, child
     return ReactDOM.createPortal(
         <AnimatePresence>
             {isOpen && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center" onClick={onClose}>
+                <div
+                    className="fixed inset-0 z-50 flex items-center justify-center p-4"
+                    onClick={onClose}
+                >
                     <motion.div
                         className="absolute inset-0 bg-black/70"
                         initial={{ opacity: 0 }}
@@ -45,7 +48,8 @@ export const CustomModal: React.FC<CustomModalProps> = ({ isOpen, onClose, child
 
                     <motion.div
                         ref={modalRef}
-                        className="relative w-full max-w-lg p-6 mx-4 bg-[#2a1a0a]/80 backdrop-blur-md text-amber-200 border border-amber-700/50 rounded-lg shadow-lg"
+                        // max-h + overflow-y-auto: 画面の高さが低い場合でも内容が切れずにモーダル内でスクロールできるようにする
+                        className="relative w-full max-w-lg max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain p-5 sm:p-6 bg-[#2a1a0a]/80 backdrop-blur-md text-amber-200 border border-amber-700/50 rounded-lg shadow-lg"
                         initial={{ opacity: 0, scale: 0.95 }}
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0, scale: 0.95 }}

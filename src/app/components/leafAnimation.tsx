@@ -16,7 +16,8 @@ export const AnimatedLeaves = () => {
         );
     }, []);
     return (
-        <div className="fixed inset-0 pointer-events-none">
+        // overflow-hidden: 画面端の葉が横スクロールを発生させないようにする
+        <div className="fixed inset-0 pointer-events-none overflow-hidden">
             {leaves.map((leaf, i) => (
                 <motion.div
                     key={i}

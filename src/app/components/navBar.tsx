@@ -119,33 +119,33 @@ export const Navbar = () => {
                     <div className="flex justify-between items-center h-16">
                         <div className="flex items-center space-x-3">
                             <div className="flex items-center justify-center w-10 h-10 rounded-lg shrink-0">
-                                <NabvarIcon />
+                                <NabvarIcon width="100%" height="100%" />
                             </div>
-                            <span className="text-2xl font-bold bg-gradient-to-r from-amber-500 via-orange-500 to-amber-500 text-transparent bg-clip-text inline-block min-w-[100px] sm:min-w-[120px]">
+                            <span className="text-2xl font-bold bg-gradient-to-r from-amber-500 via-orange-500 to-amber-500 text-transparent bg-clip-text inline-block whitespace-nowrap min-w-[100px] sm:min-w-[120px] md:min-w-0 lg:min-w-[120px]">
                                 {getCurrentPageTitle()}
                             </span>
                         </div>
 
                         {/* 中央：PC用ナビ */}
-                        <div className="hidden md:flex items-center space-x-1">
+                        <div className="hidden md:flex items-center gap-0.5 lg:gap-1">
                             {ManuItems.map((item) => (
                                 <a
                                     key={item.Link}
                                     href={item.Link}
-                                    className={`flex items-center px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
+                                    className={`flex items-center whitespace-nowrap px-2 lg:px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
                                         isActive(item.Link)
                                             ? 'bg-[#8b4513] text-amber-200'
                                             : 'text-amber-200 hover:text-amber-200 hover:bg-[#8b4513]/50'
                                     }`}
                                 >
                                     {item.Icon}
-                                    <span className="ml-2">{item.Display}</span>
+                                    <span className="ml-1.5 lg:ml-2">{item.Display}</span>
                                 </a>
                             ))}
                         </div>
 
                         {/* 右：PC 外部リンク */}
-                        <div className="hidden md:flex items-center gap-2">
+                        <div className="hidden md:flex items-center gap-1 lg:gap-2 shrink-0">
                             {SocialItems.map(({ href, label, Icon }) => (
                                 <a
                                     key={href}
@@ -217,7 +217,7 @@ export const Navbar = () => {
                             className="pointer-events-auto border-t border-amber-700/40 bg-[#2a1a0a]/90 shadow-xl"
                             onClick={(e) => e.stopPropagation()} // 中身クリックは閉じない
                         >
-                            <div className="px-4 py-3 space-y-2 max-h-[calc(100vh-4rem)] overflow-auto">
+                            <div className="px-4 py-3 space-y-2 max-h-[calc(100dvh-4rem)] overflow-auto">
                                 {/* ナビ項目 */}
                                 <div className="flex flex-col gap-1">
                                     {ManuItems.map((item) => (

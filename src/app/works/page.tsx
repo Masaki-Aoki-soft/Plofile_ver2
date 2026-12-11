@@ -26,7 +26,7 @@ const WorksPage: NextPage = () => {
 
     return (
         <>
-            <main className="relative flex flex-col items-center px-6 mt-10 h-full w-full">
+            <main className="relative flex flex-col items-center px-4 sm:px-6 pt-10 pb-12 h-full w-full">
                 {/* 背景の葉のアニメーション */}
                 <div className="absolute top-0 left-0 w-full h-full">
                     <AnimatedLeaves />
@@ -39,7 +39,7 @@ const WorksPage: NextPage = () => {
                     >
                         Works
                     </h1>
-                    <p className="mt-2 text-lg text-amber-300/80">
+                    <p className="mt-2 text-base sm:text-lg text-amber-300/80">
                         制作物一覧（※クリックで詳細を表示）
                     </p>
                 </div>
@@ -70,16 +70,17 @@ const WorksPage: NextPage = () => {
                                                         <Card className="bg-[#2a1a0a]/80 border-amber-700/50 h-full">
                                                             <CardContent className="p-0 flex flex-col h-full items-center mx-auto">
                                                                 {/* プロジェクト画像 */}
-                                                                <div className="relative w-full h-48">
+                                                                <div className="relative w-full aspect-video">
+                                                                    {/* 旧API(layout/objectFit)から fill + sizes に変更し、画面幅に合った解像度の画像を読み込む */}
                                                                     <Image
                                                                         src={
                                                                             project.image ||
                                                                             '/public/web-1.png'
                                                                         }
                                                                         alt={project.title}
-                                                                        layout="fill"
-                                                                        objectFit="cover"
-                                                                        className="bg-gray-700 rounded-t-lg"
+                                                                        fill
+                                                                        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                                                                        className="bg-gray-700 rounded-t-lg object-cover"
                                                                     />
                                                                 </div>
                                                                 {/* プロジェクト情報 */}
@@ -153,17 +154,18 @@ const WorksPage: NextPage = () => {
                         <div>
                             {/* pr-12: absolute配置の×ボタンとタイトルが重ならないように右側に余白を確保 */}
                             <h2
-                                className={`${YasashisaFont.className} text-amber-300 text-2xl font-bold mb-4 pr-12`}
+                                className={`${YasashisaFont.className} text-amber-300 text-xl sm:text-2xl font-bold mb-4 pr-12 break-words`}
                             >
                                 {selectedProject.title}
                             </h2>
-                            <div className="relative w-full h-64 mb-4">
+                            {/* 画面幅に応じて高さを変える（固定の h-64 だと低い画面でモーダルからはみ出していた） */}
+                            <div className="relative w-full h-44 sm:h-64 mb-4">
                                 <Image
                                     src={selectedProject.image || '/public/web-1.png'}
                                     alt={selectedProject.title}
-                                    layout="fill"
-                                    objectFit="contain"
-                                    className="rounded-lg"
+                                    fill
+                                    sizes="(min-width: 768px) 640px, 100vw"
+                                    className="rounded-lg object-contain"
                                 />
                             </div>
                             <div className="flex flex-wrap gap-2 mb-4">

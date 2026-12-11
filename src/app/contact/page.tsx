@@ -68,14 +68,17 @@ const ContactPage: NextPage = () => {
     };
 
     return (
-        <div className="relative bg-[#1A0F00] text-amber-200 min-h-screen md:fixed md:inset-0 md:flex md:items-center md:justify-center md:h-screen md:overflow-hidden">
+        // 以前は md 以上で fixed + inset-0 + overflow-hidden にしていたため、高さの低い画面では
+        // フォームの上部がナビバーの裏に隠れ、下部も切れてスクロールできなかった。
+        // 通常のフローに戻し、ナビバー(4rem)を除いた高さの中で上下中央に配置する（収まらなければスクロール）。
+        <div className="relative flex min-h-[calc(100dvh-4rem)] items-center justify-center bg-[#1A0F00] text-amber-200">
             <div className="pointer-events-none absolute inset-0">
                 <AnimatedLeaves />
             </div>
 
-            {/* コンテンツラッパー（モバイルは上下余白でスクロール可） */}
-            <div className="relative z-10 w-full px-4 py-8 sm:px-6 sm:py-12 md:py-0">
-                <div className="mx-auto w-full max-w-[92%] sm:max-w-lg md:max-w-2xl rounded-2xl border border-neutral-700 bg-[#402600]/95 backdrop-blur-md p-6 sm:p-7 md:p-8 shadow-xl">
+            {/* コンテンツラッパー（上下に余白を確保し、画面が低い場合はページごとスクロール） */}
+            <div className="relative z-10 w-full px-4 py-8 sm:px-6 sm:py-10">
+                <div className="mx-auto w-full max-w-lg md:max-w-2xl rounded-2xl border border-neutral-700 bg-[#402600]/95 backdrop-blur-md p-6 sm:p-7 md:p-8 shadow-xl">
                     <h1 className="mb-5 sm:mb-6 text-center text-2xl sm:text-3xl font-bold text-amber-200">
                         Contact
                     </h1>

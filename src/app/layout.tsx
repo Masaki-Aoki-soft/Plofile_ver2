@@ -105,7 +105,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="ja">
-      <body className={`${inter.className} text-amber-200`}>
+      {/* overflow-x-clip: 万一はみ出す要素があっても横スクロールで画面が切れて見えないようにする（sticky のナビは維持される） */}
+      <body
+        className={`${inter.className} text-amber-200 min-h-dvh overflow-x-clip`}
+      >
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
